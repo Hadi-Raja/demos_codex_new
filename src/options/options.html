@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reseller Copilot Settings</title>
+    <link rel="stylesheet" href="./options.css" />
+  </head>
+  <body>
+    <main class="settings-shell">
+      <header class="hero">
+        <h1>Reseller Copilot</h1>
+        <p>Production settings dashboard for safe multi-platform automation.</p>
+      </header>
+
+      <section class="card row two">
+        <label class="toggle" for="automationEnabled">
+          <input id="automationEnabled" type="checkbox" />
+          <span>Automation Enabled</span>
+        </label>
+        <div class="inline-checks" role="group" aria-label="Enabled marketplaces">
+          <label><input id="platformVinted" type="checkbox" /> Vinted</label>
+          <label><input id="platformGrailed" type="checkbox" /> Grailed</label>
+        </div>
+      </section>
+
+      <section class="card row two">
+        <label for="discountCode">Discount Code <input id="discountCode" type="text" maxlength="24" /></label>
+        <label for="discountPercent">Discount % <input id="discountPercent" type="number" min="1" max="90" /></label>
+      </section>
+
+      <section class="card">
+        <label for="discountTemplate">Discount Message Template</label>
+        <textarea id="discountTemplate" rows="4"></textarea>
+        <small>Placeholders: <code>{{buyer}}</code>, <code>{{code}}</code>, <code>{{discount}}</code>.</small>
+        <div class="preview" id="templatePreview" aria-live="polite"></div>
+      </section>
+
+      <section class="card row three">
+        <label for="repostDelayMin">Repost Delay Min (ms)<input id="repostDelayMin" type="number" min="500" /></label>
+        <label for="repostDelayMax">Repost Delay Max (ms)<input id="repostDelayMax" type="number" min="500" /></label>
+        <label for="repostCadenceMinutes">Repost Tick (min)<input id="repostCadenceMinutes" type="number" min="1" /></label>
+      </section>
+
+      <section class="card row three">
+        <label for="messageDelayMin">Message Delay Min (ms)<input id="messageDelayMin" type="number" min="500" /></label>
+        <label for="messageDelayMax">Message Delay Max (ms)<input id="messageDelayMax" type="number" min="500" /></label>
+        <label for="scrapeCadenceMinutes">Scrape Tick (min)<input id="scrapeCadenceMinutes" type="number" min="5" /></label>
+      </section>
+
+      <section class="card row two">
+        <label for="scrapeDelayMin">Scrape Delay Min (ms)<input id="scrapeDelayMin" type="number" min="500" /></label>
+        <label for="scrapeDelayMax">Scrape Delay Max (ms)<input id="scrapeDelayMax" type="number" min="500" /></label>
+      </section>
+
+      <section class="card">
+        <label for="repostWindowsUtc">Peak Repost Windows UTC (comma-separated HH:MM)</label>
+        <input id="repostWindowsUtc" type="text" placeholder="13:00, 18:30, 22:00" />
+      </section>
+
+      <footer class="actions">
+        <button id="resetButton" class="ghost" type="button">Reset Defaults</button>
+        <button id="saveButton" type="button">Save Settings</button>
+        <p id="status" role="status" aria-live="polite"></p>
+      </footer>
+    </main>
+
+    <script src="./options.js"></script>
+  </body>
+</html>

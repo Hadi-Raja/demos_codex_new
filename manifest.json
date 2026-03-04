@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Reseller Copilot for Vinted & Grailed",
+  "description": "Production-ready automation assistant for repost scheduling, sold-price scraping, and favorite-triggered discount messaging.",
+  "version": "1.0.0",
+  "minimum_chrome_version": "120",
+  "permissions": ["storage", "alarms", "tabs", "scripting"],
+  "host_permissions": ["https://www.vinted.*/*", "https://www.grailed.com/*"],
+  "background": {
+    "service_worker": "src/background/service-worker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.vinted.*/*", "https://www.grailed.com/*"],
+      "js": ["src/content/marketplace-content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_page": "src/options/options.html",
+  "action": {
+    "default_title": "Reseller Copilot",
+    "default_popup": "src/options/options.html"
+  }
+}

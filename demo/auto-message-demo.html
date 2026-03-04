@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Auto-Messaging Live Demo</title>
+    <style>
+      body { font-family: Arial, sans-serif; background:#111827; color:#e5e7eb; margin:0; }
+      .wrap { max-width: 900px; margin: 24px auto; padding: 20px; border:1px solid #374151; border-radius: 10px; background:#1f2937; }
+      .row { display:grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      .panel { border:1px solid #4b5563; border-radius:8px; padding:12px; background:#111827; }
+      button, textarea, input { width:100%; margin-top:8px; background:#0b1220; color:#f9fafb; border:1px solid #6b7280; border-radius:6px; padding:8px; }
+      #messageLog { min-height: 70px; background:#030712; border:1px dashed #6b7280; padding:8px; border-radius:6px; }
+      .ok { color:#86efac; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>Vinted/Grailed Favorite → Auto-Message Demo</h1>
+      <p>Click <strong>Simulate Favorite Event</strong> to trigger background delay and auto-message flow.</p>
+      <div class="row">
+        <div class="panel">
+          <h3>Favorite Feed Event</h3>
+          <label>Buyer Name<input id="buyerName" value="alexvintage" /></label>
+          <button id="favoriteButton">Simulate Favorite Event</button>
+          <p id="eventStatus"></p>
+        </div>
+        <div class="panel">
+          <h3>Message Thread</h3>
+          <textarea id="messageInput" rows="4" placeholder="Auto-filled by extension..."></textarea>
+          <button id="sendBtn">Send Message</button>
+          <p id="auto-message-audit" class="ok">Awaiting event...</p>
+          <div id="messageLog"></div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const settings = {
+        discountCode: 'THANKS10',
+        discountPercent: 10,
+        delay: { min: 900, max: 1800 },
+        template: 'Hey {{buyer}}, thanks for favoriting my listing! Use code {{code}} for {{discount}}% off today.'
+      };
+
+      const buyerName = document.getElementById('buyerName');
+      const favoriteButton = document.getElementById('favoriteButton');
+      const eventStatus = document.getElementById('eventStatus');
+      const messageInput = document.getElementById('messageInput');
+      const sendBtn = document.getElementById('sendBtn');
+      const audit = document.getElementById('auto-message-audit');
+      const messageLog = document.getElementById('messageLog');
+
+      function randomBetween(min, max) {
+        return Math.floor(Math.random() * (max - min + 1) + min);
+      }
+
+      favoriteButton.addEventListener('click', async () => {
+        eventStatus.textContent = 'Favorite event captured. Waiting randomized safe delay...';
+        const delay = randomBetween(settings.delay.min, settings.delay.max);
+        await new Promise((resolve) => setTimeout(resolve, delay));
+
+        messageInput.value = settings.template
+          .replace('{{buyer}}', buyerName.value)
+          .replace('{{code}}', settings.discountCode)
+          .replace('{{discount}}', settings.discountPercent);
+
+        sendBtn.click();
+        audit.textContent = `Auto-message sent to ${buyerName.value} after ${delay}ms`;
+        eventStatus.textContent = 'Done';
+      });
+
+      sendBtn.addEventListener('click', () => {
+        messageLog.textContent = `Last outbound message: ${messageInput.value}`;
+      });
+    </script>
+  </body>
+</html>
